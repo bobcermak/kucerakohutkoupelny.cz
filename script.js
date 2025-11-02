@@ -164,14 +164,10 @@ window.addEventListener('load', function() {
 });
 
 // Parallax effect for hero image
-window.addEventListener('scroll', function() {
-    const scrolled = window.pageYOffset;
-    const heroImage = document.querySelector('.hero-image');
-    
-    if (heroImage && scrolled < window.innerHeight) {
-        heroImage.style.transform = `translateY(${scrolled * 0.5}px)`;
-    }
-});
+// Parallax effect for hero image
+// Disabled: removed transform on scroll so the hero image scrolls normally with the page.
+// If you want to re-enable a subtle parallax later, implement it carefully
+// (or add a CSS class/data-attribute toggle) to avoid the image appearing fixed.
 
 // Add hover effects for interactive elements
 document.addEventListener('DOMContentLoaded', function() {
