@@ -131,7 +131,8 @@ function animateCounter(element) {
             current = target;
             clearInterval(timer);
         }
-        element.textContent = Math.floor(current);
+        // Append a plus sign after the number (e.g. "150+")
+        element.textContent = Math.floor(current) + '+';
     }, 16);
 }
 

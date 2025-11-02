@@ -456,8 +456,9 @@ a:hover::after {
 
 .info-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: var(--spacing-lg);
+    /* Increase min width so longer text (telefon) fits comfortably */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-xl);
     list-style: none;
 }
 
@@ -465,7 +466,7 @@ a:hover::after {
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
-    padding: var(--spacing-lg);
+    padding: var(--spacing-xl);
     background: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: 12px;
@@ -492,9 +493,9 @@ a:hover::after {
 }
 
 .card .icon {
-    font-size: 2rem;
-    width: 60px;
-    height: 60px;
+    font-size: 2.25rem;
+    width: 72px;
+    height: 72px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1054,10 +1055,28 @@ a:hover::after {
     max-width: var(--container-width);
     margin: 0 auto;
     padding: 0 var(--spacing-md);
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+    /* Use flexbox so footer columns sit next to each other */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
     gap: var(--spacing-xl);
     margin-bottom: var(--spacing-xl);
+}
+
+/* Default flex behavior for footer columns. Specific proportions applied below. */
+.footer-column {
+    flex: 1 1 200px; /* grow, shrink, base width */
+}
+.footer-container > .footer-column:first-child {
+    flex: 2 1 300px;
+}
+.footer-container > .footer-column:nth-child(2),
+.footer-container > .footer-column:nth-child(3),
+.footer-container > .footer-column:nth-child(4) {
+    flex: 1 1 200px;
+}
+.footer-container > .footer-column:nth-child(5) {
+    flex: 1.5 1 250px;
 }
 
 .footer-logo {
@@ -1114,16 +1133,26 @@ a:hover::after {
 }
 
 @media (max-width: 900px) {
+    /* On medium screens show two columns per row */
     .footer-container {
-        grid-template-columns: 1fr 1fr;
         gap: var(--spacing-lg);
+    }
+
+    .footer-column {
+        flex: 1 1 calc(50% - var(--spacing-lg));
+        min-width: 240px;
     }
 }
 
 @media (max-width: 768px) {
+    /* On small screens stack columns and center content */
     .footer-container {
-        grid-template-columns: 1fr;
         gap: var(--spacing-md);
+    }
+
+    .footer-column {
+        flex: 1 1 100%;
+        min-width: 100%;
         text-align: center;
     }
 }
