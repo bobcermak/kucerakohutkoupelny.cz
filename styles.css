@@ -442,18 +442,24 @@ a:hover::after {
     animation: fadeInLeft 1s ease-out;
 }
 
-.hero-left p {
-    margin: 0 auto;
-}
-
 .kicker {
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--color-accent);
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin: 0 auto;
     margin-bottom: var(--spacing-sm);
+}
+
+@media screen and (max-width: 961px) {
+    .hero-left p {
+        margin: 0 auto;
+    }
+
+    .kicker {
+        margin: 0 auto;
+        margin-bottom: var(--spacing-sm);
+    }
 }
 
 .hero h1 {
