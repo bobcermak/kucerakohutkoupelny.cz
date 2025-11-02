@@ -23,7 +23,6 @@
                     <a href="#">YT</a>
                 </nav>
             </aside>
-
             <header class="site-header animate-on-scroll" role="banner">
                 <a class="logo" href="/">
                     <span class="mark">KK</span>
@@ -51,7 +50,6 @@
                     <button class="btn btn-outline">Nezávazná konzultace</button>
                 </div>
             </header>
-
             <section class="hero" aria-labelledby="hero-title">
                 <div class="hero-left">
                     <p class="kicker">KUČERA KOHÚT KOUPELNY</p>
@@ -78,16 +76,8 @@
                                 <div class="title"><a href="tel:+420774243013">+420 774 243 013</a></div>
                             </div>
                         </li>
-                        <li class="card">
-                            <span class="icon">⭐</span>
-                            <div class="content">
-                                <div class="meta">Hodnocení</div>
-                                <div class="title">4.9/5 ⭐⭐⭐⭐⭐</div>
-                            </div>
-                        </li>
                     </ul>
                 </div>
-
                 <div class="hero-right">
                     <figure class="hero-image">
                         <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3" alt="moderní rekonstrukce koupelny">
@@ -127,7 +117,6 @@
         </section>
         <div class="container">
         <main>
-            </section>
 
             <!-- Services section -->
             <section class="services-section" aria-labelledby="services-title">
@@ -136,46 +125,63 @@
                     <h3 id="services-title" class="services-title animate-on-scroll">Kompletní služby pro vaši koupelnu</h3>
                     <p class="services-desc animate-on-scroll">Od návrhu přes realizaci až po finální předání. Zajistíme vše potřebné pro vaši novou koupelnu.</p>
 
-                    <div class="services-nav" style="position:relative">
+                    <div class="services-nav" role="region" aria-labelledby="services-title">
                         <ul class="services-grid" role="list">
-                            <!-- Card 1 -->
+                            <!-- Rekonstrukce koupelen -->
                             <li class="service-card animate-on-scroll">
-                                <article>
+                                <article aria-labelledby="service-1-title">
                                     <figure class="service-image">
                                         <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3" alt="rekonstrukce koupelny před a po">
                                     </figure>
                                     <div class="service-icon" aria-hidden="true">🛁</div>
                                     <div class="service-body">
-                                        <h4 class="service-title">Rekonstrukce koupelen</h4>
-                                        <p class="service-text">Kompletní rekonstrukce koupelen včetně rozvodů vody, odpadu a elektroinstalace dle dispozice a přání zákazníka.</p>
-                                        <a class="service-link" href="#">Více informací</a>
-                                    </div>
-                                </article>
-                            </li>
-                            <li class="service-card animate-on-scroll">
-                                <article>
-                                    <figure class="service-image">
-                                        <img src="https://images.unsplash.com/photo-1571670690826-d7375b11bfab?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3" alt="nová koupelna v novostavbě">
-                                    </figure>
-                                    <div class="service-icon" aria-hidden="true">🏠</div>
-                                    <div class="service-body">
-                                        <h4 class="service-title">Koupelny pro novostavby</h4>
-                                        <p class="service-text">Realizace koupelen v novostavbách včetně kompletních rozvodů vody, odpadu a elektroinstalace dle projektu a požadavků.</p>
+                                        <h4 id="service-1-title" class="service-title">Rekonstrukce koupelen</h4>
+                                        <p class="service-text">Specializujeme se na kompletní rekonstrukce koupelen v bytech i rodinných domech. Zajistíme bourací práce, instalace, obklady, elektroinstalaci i vybavení – vše od A do Z. Naše práce je rychlá, precizní a s minimálním nepořádkem.</p>
                                         <a class="service-link" href="#">Více informací</a>
                                     </div>
                                 </article>
                             </li>
 
-                            <!-- Card 3 -->
+                            <!-- Koupelny pro novostavby -->
                             <li class="service-card animate-on-scroll">
-                                <article>
+                                <article aria-labelledby="service-2-title">
+                                    <figure class="service-image">
+                                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3" alt="nová koupelna v novostavbě">
+                                    </figure>
+                                    <div class="service-icon" aria-hidden="true">🏠</div>
+                                    <div class="service-body">
+                                        <h4 id="service-2-title" class="service-title">Koupelny pro novostavby</h4>
+                                        <p class="service-text">Stavíte nový dům? Pomůžeme vám navrhnout a zrealizovat koupelnu přesně podle vašeho stylu. Díky zkušenostem s novostavbami víme, jak sladit funkčnost, estetiku a rozpočet.</p>
+                                        <a class="service-link" href="#">Více informací</a>
+                                    </div>
+                                </article>
+                            </li>
+
+                            <!-- Návrhy a vizualizace -->
+                            <li class="service-card animate-on-scroll">
+                                <article aria-labelledby="service-3-title">
                                     <figure class="service-image">
                                         <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3" alt="3D návrh koupelny">
                                     </figure>
                                     <div class="service-icon" aria-hidden="true">📐</div>
                                     <div class="service-body">
-                                        <h4 class="service-title">Návrhy a vizualizace</h4>
-                                        <p class="service-text">Připravíme 3D návrh vaší koupelny, abyste přesně viděli, jak bude vypadat před samotnou realizací.</p>
+                                        <h4 id="service-3-title" class="service-title">Návrhy a vizualizace</h4>
+                                        <p class="service-text">Připravíme 3D návrh vaší koupelny, abyste přesně viděli, jak bude vypadat před samotnou realizací. Díky tomu si můžete vše přizpůsobit do posledního detailu.</p>
+                                        <a class="service-link" href="#">Více informací</a>
+                                    </div>
+                                </article>
+                            </li>
+
+                            <!-- Dlažby, obklady, sanita -->
+                            <li class="service-card animate-on-scroll">
+                                <article aria-labelledby="service-4-title">
+                                    <figure class="service-image">
+                                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3" alt="dlažby a obklady">
+                                    </figure>
+                                    <div class="service-icon" aria-hidden="true">🧱</div>
+                                    <div class="service-body">
+                                        <h4 id="service-4-title" class="service-title">Dlažby, obklady, sanita</h4>
+                                        <p class="service-text">Spolupracujeme s ověřenými dodavateli, díky kterým nabízíme široký výběr obkladů, dlažeb, van, sprchových koutů a baterií. Poradíme vám s výběrem ideálních materiálů i značek.</p>
                                         <a class="service-link" href="#">Více informací</a>
                                     </div>
                                 </article>
@@ -192,7 +198,7 @@
         <section class="callout-section" aria-labelledby="callout-title">
             <div class="container callout-inner">
                 <div class="callout-left animate-on-scroll">
-                    <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3" alt="konzultace s odborníkem">
+                    <img src="https://ucghawaii.com/wp-content/uploads/2025/01/bathroom-renovation-1024x589.png" alt="konzultace s odborníkem">
                 </div>
                 <div class="callout-right">
                     <h2 id="callout-title" class="callout-title animate-on-scroll">Potřebujete poradit s koupelnou? Zavolejte nám!</h2>

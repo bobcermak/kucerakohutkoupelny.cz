@@ -197,7 +197,7 @@ a:hover::after {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--spacing-sm) 0;
+    padding: var(--spacing-sm) 2rem;
     border-bottom: 1px solid var(--color-border);
     font-size: 0.875rem;
     background: var(--color-light);
@@ -363,7 +363,7 @@ a:hover::after {
     transform: rotate(-45deg) translateY(-7px);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 961px) {
     .main-nav {
         display: none;
     }
@@ -467,6 +467,7 @@ a:hover::after {
     align-items: center;
     gap: var(--spacing-md);
     padding: var(--spacing-xl);
+    cursor: pointer;
     background: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: 12px;
@@ -785,7 +786,8 @@ a:hover::after {
 }
 
 .services-nav {
-    display: none;
+    /* Show services list by default. Previously hidden (was display:none) which made the cards not visible. */
+    display: block;
 }
 
 .nav-btn {
