@@ -1,8 +1,6 @@
-/* CSS Reset a základní styly */
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
@@ -57,6 +55,10 @@ body {
     background-color: var(--color-white);
     overflow-x: hidden;
     position: relative;
+}
+
+.logo img {
+    border-radius: var(--border-radius);
 }
 
 /* Container systém */
@@ -284,23 +286,47 @@ a:hover::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 50px;
-    height: 50px;
+    width: 100px;
+    height: 100px;
     background: var(--color-primary);
     color: var(--color-white);
     border-radius: var(--border-radius);
     font-weight: 800;
+    font-size: 1.5rem;
+    transition: var(--transition);
+    /* Add subtle shadow and pulsing animation */
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    animation: logoPulse 3s ease-in-out infinite;
+}
+
+/* If the logo is an <img> inside the .logo link, apply same effects directly to the image */
+.logo img {
+    display: block;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    animation: logoPulse 3s ease-in-out infinite;
     transition: var(--transition);
 }
 
 .logo:hover .mark {
     background: var(--color-secondary);
+    /* Pause pulse and rotate on hover for a nice effect */
+    animation-play-state: paused;
+    transform: rotate(360deg);
+}
+
+/* Hover behavior for image-based logo */
+.logo:hover img {
+    animation-play-state: paused;
     transform: rotate(360deg);
 }
 
 .main-nav {
     display: flex;
-    gap: var(--spacing-xl);
+    gap: 1rem;
 }
 
 .main-nav a {
@@ -349,18 +375,6 @@ a:hover::after {
     background: var(--color-primary);
     transition: var(--transition);
     transform-origin: center;
-}
-
-.hamburger.active span:nth-child(1) {
-    transform: rotate(45deg) translateY(7px);
-}
-
-.hamburger.active span:nth-child(2) {
-    opacity: 0;
-}
-
-.hamburger.active span:nth-child(3) {
-    transform: rotate(-45deg) translateY(-7px);
 }
 
 @media (max-width: 961px) {
@@ -416,7 +430,7 @@ a:hover::after {
 .hero {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
-    gap: var(--spacing-3xl);
+    gap: var(--spacing-xl);
     align-items: center;
     padding: var(--spacing-3xl) 0;
     min-height: 70vh;
@@ -428,12 +442,17 @@ a:hover::after {
     animation: fadeInLeft 1s ease-out;
 }
 
+.hero-left p {
+    margin: 0 auto;
+}
+
 .kicker {
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--color-accent);
     text-transform: uppercase;
     letter-spacing: 1px;
+    margin: 0 auto;
     margin-bottom: var(--spacing-sm);
 }
 
@@ -607,6 +626,15 @@ a:hover::after {
         font-size: 1.5rem;
         width: 50px;
         height: 50px;
+    }
+}
+
+/* Reduce header logo on smaller screens to avoid layout issues */
+@media (max-width: 961px) {
+    .logo .mark {
+        width: 50px;
+        height: 50px;
+        font-size: 1rem;
     }
 }
 
@@ -1269,6 +1297,17 @@ a:hover::after {
     }
     50% {
         transform: scale(1.05);
+    }
+}
+
+@keyframes logoPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    }
+    50% {
+        transform: scale(1.06);
+        box-shadow: 0 14px 40px rgba(0,0,0,0.22);
     }
 }
 
