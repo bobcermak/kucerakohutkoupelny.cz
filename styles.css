@@ -57,7 +57,7 @@ body {
     position: relative;
 }
 
-.logo img {
+.logo img, .footer-logo img {
     border-radius: var(--border-radius);
 }
 
@@ -168,6 +168,12 @@ a:hover::after {
     min-height: 50px;
 }
 
+@media screen and (max-width: 961px) {
+    .btn {
+        max-width: 15rem;
+    }
+}
+
 .btn:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow);
@@ -192,6 +198,17 @@ a:hover::after {
 .btn-outline:hover {
     background: var(--color-primary);
     color: var(--color-white);
+}
+
+.btn-outline-white {
+    background: transparent;
+    color: var(--color-white);
+    border: 2px solid var(--color-white);
+}
+
+.btn-outline-white:hover {
+    background: var(--color-white);
+    color: var(--color-primary);
 }
 
 /* Topbar */
@@ -651,6 +668,7 @@ a:hover::after {
     padding: 0;
     margin: 0;
     width: 100%;
+    border-radius: calc(var(--border-radius) * 4);
 }
 
 .experience-container {
@@ -840,6 +858,7 @@ a:hover::after {
     padding: var(--spacing-3xl) 0;
     background: var(--color-primary);
     width: 100%;
+    border-radius: calc(var(--border-radius) * 4);
 }
 
 .callout-inner {
@@ -1087,6 +1106,10 @@ a:hover::after {
     position: relative;
 }
 
+.footer-logo {
+    margin: 0 auto;
+}
+
 .footer-container {
     max-width: var(--container-width);
     margin: 0 auto;
@@ -1097,6 +1120,12 @@ a:hover::after {
     align-items: flex-start;
     gap: var(--spacing-xl);
     margin-bottom: var(--spacing-xl);
+}
+
+@media screen and (max-width: 961px) {
+    .footer-container {
+        justify-content: center;
+    }
 }
 
 /* Default flex behavior for footer columns. Specific proportions applied below. */
@@ -1122,6 +1151,12 @@ a:hover::after {
     font-size: var(--font-size-xl);
     font-weight: 800;
     margin-bottom: var(--spacing-md);
+}
+
+@media screen and (max-width: 961px) {
+    .footer-logo {
+        justify-content: center;
+    }
 }
 
 .footer-logo .mark {
@@ -1152,10 +1187,6 @@ a:hover::after {
 .footer-column a {
     color: rgba(255, 255, 255, 0.8);
     transition: var(--transition);
-}
-
-.footer-column a:hover {
-    color: var(--color-white);
 }
 
 .footer-bottom {
@@ -1477,4 +1508,38 @@ a:focus {
     .callout-actions {
         display: none;
     }
+}
+
+/* How it works / steps section (moved from inline styles). Uses existing project palette variables */
+.how-section{
+    background: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+    color: var(--color-white);
+    padding: var(--spacing-2xl) 0;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    margin-bottom: 4rem;
+    border-radius: calc(var(--border-radius) * 4);
+}
+.how-inner{max-width:var(--container-width);margin:0 auto;padding:0 var(--spacing-md);}
+.how-kicker{opacity:.9;font-weight:700;letter-spacing:0.04em;color:var(--color-light);}
+.how-title{font-size:var(--font-size-3xl);margin-top:.5rem;margin-bottom:.75rem;color:var(--color-white);display:inline-block;padding-bottom:.5rem;border-bottom:2px solid rgba(255,255,255,0.06)}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:1.5rem;align-items:center}
+.how-item{background:transparent;padding:1.25rem 1rem;border-radius:6px;border-top:1px solid rgba(255,255,255,0.06);position:relative}
+.how-item + .how-item{border-left:1px solid rgba(255,255,255,0.04)}
+.how-step{font-size:1.5rem;font-weight:800;color:var(--color-light);display:inline-flex;width:64px;height:64px;border-radius:8px;background:rgba(255,255,255,0.06);align-items:center;justify-content:center}
+.how-item h4{font-size:1.125rem;margin-top:.5rem;color:var(--color-white)}
+.how-item p{color:rgba(255,255,255,0.9);margin-top:.45rem;font-size:0.95rem}
+
+/* Decorative thin horizontal rule across the grid (center line) */
+.how-grid::before{content:'';position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,0.06);transform:translateY(50%);pointer-events:none}
+.how-grid{position:relative}
+
+@media (max-width: 961px){
+    .how-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width: 520px){
+    .how-grid{grid-template-columns:1fr}
+    .how-inner{padding:0 var(--spacing-sm)}
+    .how-step{width:48px;height:48px;font-size:1.25rem}
+    .how-item + .how-item{border-left: none}
 }
