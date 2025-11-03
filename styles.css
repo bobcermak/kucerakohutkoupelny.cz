@@ -1543,3 +1543,42 @@ a:focus {
     .how-step{width:48px;height:48px;font-size:1.25rem}
     .how-item + .how-item{border-left: none}
 }
+
+/* How-section scroll animations (slide-up + fade with stagger) */
+.how-section .animate-on-scroll{
+    transform: translateY(50px);
+}
+.how-section .animate-on-scroll.animate-in{
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.6s cubic-bezier(.2,.9,.2,1), opacity 0.6s ease-out;
+}
+
+/* Stagger with CSS fallback (will combine with JS delays) */
+.how-grid > .how-item:nth-child(1){transition-delay: 0ms}
+.how-grid > .how-item:nth-child(2){transition-delay: 200ms}
+.how-grid > .how-item:nth-child(3){transition-delay: 400ms}
+.how-grid > .how-item:nth-child(4){transition-delay: 600ms}
+
+/* New animation variant: pop + slide + underline grow for how-section */
+@keyframes popIn {
+    0% { transform: scale(0.75) rotate(-5deg); opacity: 0; }
+    60% { transform: scale(1.04) rotate(3deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* Title underline growth */
+.how-title{position:relative}
+.how-title::after{content:'';display:block;height:2px;background:rgba(255,255,255,0.08);width:0;margin-top:.6rem;transition:width 800ms cubic-bezier(.2,.9,.2,1)}
+.how-title.animate-on-scroll{opacity:0;transform:translateY(10px);transition:all 0.72s cubic-bezier(.2,.9,.2,1)}
+.how-title.animate-on-scroll.animate-in{opacity:1;transform:none}
+.how-title.animate-on-scroll.animate-in::after{width:100%}
+
+/* Badge pop when parent animates in */
+.how-item .how-step{transform-origin:center center;transition:transform 420ms cubic-bezier(.2,.9,.2,1)}
+.how-item.animate-on-scroll{opacity:0;transform:translateY(30px) scale(.98)}
+.how-item.animate-on-scroll.animate-in{opacity:1;transform:translateY(0) scale(1);transition:transform 800ms cubic-bezier(.2,.9,.2,1), opacity 800ms ease-out}
+.how-item.animate-on-scroll.animate-in .how-step{animation: popIn 700ms cubic-bezier(.2,.9,.2,1) both}
+
+/* Slight tilt correction on hover for interaction */
+.how-item:hover .how-step{transform: translateY(-4px) scale(1.03)}
