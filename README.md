@@ -1,4 +1,4 @@
-# Kučera Kohút Koupelny | Complete bathroom renovations from A to Z
+# Kučera Kohút Koupelny | Kompletní rekonstrukce od A do Z
 
 ---
 
