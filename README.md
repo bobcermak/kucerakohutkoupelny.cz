@@ -1,15 +1,15 @@
-# Kučera Kohút Koupelny | Kompletní rekonstrukce od A do Z
+# Kučera Kohút Koupelny | Complete bathroom renovations from A to Z
 
 ---
 
-[Náhled webu](https://bobcermak.github.io/kucerakohutkoupelny.cz/)
+[Website preview](https://bobcermak.github.io/kucerakohutkoupelny.cz/)
 
-## Licence
-Tento projekt je chráněn omezenou licencí. Kód smí být použit pouze pro referenční účely a nesmí být kopírován, modifikován nebo distribuován bez výslovného písemného souhlasu autora, pokud není uvedeno jinak v dohodě s klientem.
+## License
+This project is protected by a restricted license. The code may be used for reference purposes only and may not be copied, modified or distributed without the explicit written consent of the author, unless otherwise stated in the agreement with the client.
 
-Klient má neomezená práva k použití, modifikaci a distribuci kódu pro vlastní účely, včetně komerčního a produkčního využití.
+The client has unlimited rights to use, modify and distribute the code for their own purposes, including commercial and production use.
 
 
-Podrobnosti naleznete v souboru [LICENSE](LICENSE.txt).
+See the [LICENSE](LICENSE.txt) file for details.
 
-Autor: Bob Čermák
+Author: Bob Čermák
